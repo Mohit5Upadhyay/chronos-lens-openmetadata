@@ -1,0 +1,176 @@
+{
+  "name": "chronos-lens",
+  "version": "1.0.0",
+  "description": "Chronos-Lens VS Code extension for OpenMetadata",
+  "publisher": "upadhyay-code-labs",
+  "engines": {
+    "vscode": "^1.115.0"
+  },
+  "main": "./dist/extension.js",
+  "categories": [
+    "Other",
+    "Data Science"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "chronosLensSidebar",
+          "title": "Chronos-Lens",
+          "icon": "resources/chronos-lens.svg"
+        }
+      ]
+    },
+    "views": {
+      "chronosLensSidebar": [
+        {
+          "id": "chronosLensNavigator",
+          "name": "Navigation"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "chronosLens.checkConnection",
+        "title": "Chronos-Lens: Check OpenMetadata Connection"
+      },
+      {
+        "command": "chronosLens.openLens",
+        "title": "Chronos-Lens: Open Lens"
+      },
+      {
+        "command": "chronosLens.showContext",
+        "title": "Chronos-Lens: Show OpenMetadata Context"
+      },
+      {
+        "command": "chronosLens.showMetadata",
+        "title": "Chronos-Lens: Show Metadata & Columns"
+      },
+      {
+        "command": "chronosLens.showCurrentContext",
+        "title": "Chronos-Lens: Show Current File Context"
+      },
+      {
+        "command": "chronosLens.refreshNavigation",
+        "title": "Chronos-Lens: Refresh Navigation"
+      },
+      {
+        "command": "chronosLens.showLineage",
+        "title": "Chronos-Lens: Show Lineage"
+      },
+      {
+        "command": "chronosLens.showQuality",
+        "title": "Chronos-Lens: Show Quality & Tests"
+      },
+      {
+        "command": "chronosLens.validateTimeline",
+        "title": "Chronos-Lens: Validate Timeline"
+      },
+      {
+        "command": "chronosLens.runTests",
+        "title": "Chronos-Lens: Run Tests for Current Table"
+      },
+      {
+        "command": "chronosLens.showWorkspace",
+        "title": "Chronos-Lens: Open SQL Workspace"
+      },
+      {
+        "command": "chronosLens.showContextForTable",
+        "title": "Chronos-Lens: Show Context for Table"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "chronosLens.showCurrentContext",
+          "when": "view == chronosLensNavigator",
+          "group": "navigation@1"
+        },
+        {
+          "command": "chronosLens.refreshNavigation",
+          "when": "view == chronosLensNavigator",
+          "group": "navigation@2"
+        },
+        {
+          "command": "chronosLens.checkConnection",
+          "when": "view == chronosLensNavigator",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "sql-j2",
+        "aliases": [
+          "SQL Jinja",
+          "sql-j2"
+        ],
+        "extensions": [
+          ".sql.j2"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Chronos-Lens",
+      "properties": {
+        "chronosLens.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8585",
+          "description": "OpenMetadata server base URL."
+        },
+        "chronosLens.jwtToken": {
+          "type": "string",
+          "default": "eyJraWQiOiJHYjM4OWEtOWY3Ni1nZGpzLWE5MmotMDI0MmJrOTQzNTYiLCJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJvcGVuLW1ldGFkYXRhLm9yZyIsInN1YiI6ImluZ2VzdGlvbi1ib3QiLCJyb2xlcyI6WyJJbmdlc3Rpb25Cb3RSb2xlIl0sImVtYWlsIjoiaW5nZXN0aW9uLWJvdEBvcGVuLW1ldGFkYXRhLm9yZyIsImlzQm90Ijp0cnVlLCJ0b2tlblR5cGUiOiJCT1QiLCJ1c2VybmFtZSI6ImluZ2VzdGlvbi1ib3QiLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJpbmdlc3Rpb24tYm90IiwiaWF0IjoxNzc2NjY5MjQyLCJleHAiOm51bGx9.qDPA8--b6oTVxt_2-61lwckiqnZ03k_IaJei5C4kiKUJQI2ypzMzRTkP5bSo7qVFrzSB698Tn8_w3hQEbwmfsiIAyXsYjjNG2XymDiU4UeeWiD5yYNjmwLFxApJIjpw4bM_CicDFI2Y80U6M4CiAZsNY6NlyO5OUiKNI1mtntI97ea4KZmEmNtSyRqW-EuaAUemJ1q7b1XH0BmOV-JE0vdg0kcZ2-mRFT9jBvEKfTdZdYqA8ZQ7dzMq_MCM-uuc9z4i-RgT38rwlwEybssTdYqAaXTSiNyb4o7PxW_waXEm8GE1XXoPWG_oyrRUwVdOtkkD5782f2CSMBMvjA5Z-Xw",
+          "description": "OpenMetadata JWT token for authenticated requests."
+        },
+        "chronosLens.apiTimeoutMs": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 1000,
+          "description": "Timeout (ms) for OpenMetadata API requests."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build-extension && npm run build-webview",
+    "watch": "tsc -w -p ./tsconfig.json",
+    "test": "npm run build-extension",
+    "vscode:prepublish": "npm run build",
+    "build-webview": "vite build webview",
+    "build-extension": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "package": "npx @vscode/vsce package --allow-missing-repository"
+  },
+  "keywords": [],
+  "author": "upadhyay-code-labs",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/upadhyay-code-labs/chronos-lens"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.15.0",
+    "lucide-react": "^1.8.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "reactflow": "^11.11.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.115.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.2",
+    "@typescript-eslint/parser": "^8.58.2",
+    "@vitejs/plugin-react": "^6.0.1",
+    "@vscode/vsce": "^3.6.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.8"
+  }
+}

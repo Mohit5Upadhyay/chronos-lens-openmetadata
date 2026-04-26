@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-webview/
+*.vsix
+.tmp/
+.vscode/*
+!.vscode/extensions.json
+.env
+.env.*
+*.log
+coverage/
+.nyc_output/
+.DS_Store
+openmetadata-docker/docker-volume/
